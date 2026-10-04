@@ -1,19 +1,21 @@
 ---
-title: "Write-up for UnCrackable Level 1"
+title: "Reverse Engineering OWASP UnCrackable Level 1"
 date: "2026-08-24"
 summary: "OWASP Android reverse-engineering challenge"
 draft: true
 ---
 
-I've been exploring the **OWASP UnCrackable1** Android applications recently and will writing about how I solved this challenge. I found two ways one with static analysis and the other with Frida.
+I've been exploring the OWASP Crackmes: UnCrackable Level 1 Android application recently and wanted to write about how I solved the challenge. I found two approaches: one using static analysis and another using Frida. In this post, I'll cover the static analysis approach.
 
 ### Getting Started
 
-I started by downloaded here and install the apk on a non-rooted emulator to begin with ...
+I started by installing the APK on a non-rooted Android emulator and opened the app to see what was shown to the user. Checking to see what output was returned from the input field.
 
-## Exploring the code
+### Exploring the code
 
-I opened the APK in JADX and started with `AndroidManifest.xml`. The package name is `owasp.mstg.uncrackable1`, and its launcher activity is `sg.vantagepoint.uncrackable1.MainActivity`.
+I then opened the APK in JADX and started with **AndroidManifest.xml**.
+
+From looking at the XML, the package name is **owasp.mstg.uncrackable1**, and its launcher activity is **sg.vantagepoint.uncrackable1.MainActivity**.
 
 <figure>
   <Image
@@ -22,10 +24,37 @@ I opened the APK in JADX and started with `AndroidManifest.xml`. The package nam
     width={2718}
     height={1312}
     className="w-full rounded-2xl"
+    loading="eager"
   />
 </figure>
 
-`MainActivity.onCreate()` calls three root checks and a separate debuggable check. If any check succeeds, the app shows a warning dialog whose button calls `System.exit(0)`.
+```
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="1"
+    android:versionName="1.0"
+    package="owasp.mstg.uncrackable1">
+    <uses-sdk
+        android:minSdkVersion="19"
+        android:targetSdkVersion="28"/>
+    <application
+        android:theme="@style/AppTheme"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="true">
+        <activity
+            android:label="@string/app_name"
+            android:name="sg.vantagepoint.uncrackable1.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
+```
+
+The **MainActivity.onCreate()** method is set up to check what state the device is in at the start of the app lifecycle. This checks if the app is running on a rooted device or if it's in a debuggable state. If any check succeeds, the app shows a warning dialogue and close the app with **System.exit(0)**.
 
 <figure>
   <Image
@@ -36,8 +65,37 @@ I opened the APK in JADX and started with `AndroidManifest.xml`. The package nam
     className="w-full rounded-2xl"
   />
 </figure>
+```
+private void a(String str) {
+    AlertDialog create = new AlertDialog.Builder(this).create();
+    create.setTitle(str);
+    create.setMessage("This is unacceptable. The app is now going to exit.");
+    create.setButton(-3, "OK", new DialogInterface.OnClickListener() { // from class: sg.vantagepoint.uncrackable1.MainActivity.1
+        @Override // android.content.DialogInterface.OnClickListener
+        public void onClick(DialogInterface dialogInterface, int i) {
+            System.exit(0);
+        }
+    });
+    create.setCancelable(false);
+    create.show();
+}
 
-The methods in `sg.vantagepoint.a.c` look for a `su` binary on the device path, `test-keys` in `Build.TAGS`, and known root-related files. These are simple indicators rather than proof that a device is rooted, but any one of them is enough to stop the app.
+@Override // android.app.Activity
+protected void onCreate(Bundle bundle) {
+if (c.a() || c.b() || c.c()) {
+a("Root detected!");
+}
+if (b.a(getApplicationContext())) {
+a("App is debuggable!");
+}
+super.onCreate(bundle);
+setContentView(R.layout.activity_main);
+}
+
+```
+
+
+Below we can see the specfic checks being done in `sg.vantagepoint.a.c`. The app is look for a `su` binary on the device path, `test-keys` in `Build.TAGS`, and known root-related files.
 
 <figure>
   <Image
@@ -49,7 +107,9 @@ The methods in `sg.vantagepoint.a.c` look for a `su` binary on the device path, 
   />
 </figure>
 
-The `verify()` method passes the entered value to `sg.vantagepoint.uncrackable1.a.a()`. That method converts a hard-coded hexadecimal key to bytes, Base64-decodes a hard-coded ciphertext, decrypts it, and compares the result with the user's input.
+Moving on to the **verify()** method it passes the entered value to **sg.vantagepoint.uncrackable1.a.a()**.
+
+This is the most intreasting part of the analysis. The method converts a hard-coded hexadecimal key to bytes, Base64-decodes a hard-coded ciphertext, decrypts it, and compares the result with the user's input.
 
 <figure>
   <Image
@@ -60,10 +120,41 @@ The `verify()` method passes the entered value to `sg.vantagepoint.uncrackable1.
     className="w-full rounded-2xl"
   />
 </figure>
+```
 
+public class a {
+public static boolean a(String str) {
+byte[] bArr;
+byte[] bArr2 = new byte[0];
+try {
+bArr = sg.vantagepoint.a.a.a(b("8d127684cbc37c17616d806cf50473cc"), Base64.decode("5UJiFctbmgbDoLXmpL12mkno8HT4Lv8dlat8FxR2GOc=", 0));
+} catch (Exception e) {
+Log.d("CodeCheck", "AES error:" + e.getMessage());
+bArr = bArr2;
+}
+return str.equals(new String(bArr));
+}
+
+    public static byte[] b(String str) {
+        int length = str.length();
+        byte[] bArr = new byte[length / 2];
+        for (int i = 0; i < length; i += 2) {
+            bArr[i / 2] = (byte) ((Character.digit(str.charAt(i), 16) << 4) + Character.digit(str.charAt(i + 1), 16));
+        }
+        return bArr;
+    }
+
+}
+
+````
 ### Decoding the secret with static analysis
 
-At this point everything needed to recover the secret is inside the APK. The key is `8d127684cbc37c17616d806cf50473cc`, and the ciphertext is `5UJiFctbmgbDoLXmpL12mkno8HT4Lv8dlat8FxR2GOc=`. The helper class uses AES with ECB mode and PKCS#7 padding, which I reproduced in Python:
+At this point, I had found enough to start trying to recover the secret.
+
+The key is **8d127684cbc37c17616d806cf50473cc**, and the ciphertext is **5UJiFctbmgbDoLXmpL12mkno8HT4Lv8dlat8FxR2GOc=**.
+My first idea was to just use the base64 terminal command to decode it but didn't get anywhere so i looked into how to decrpyt it.
+
+Which lead me to creating this script in python which had packages to do the job.
 
 ```python
 import base64
@@ -82,7 +173,7 @@ print("Raw decrypted:", plaintext_padded)
 
 plaintext = unpad(plaintext_padded, AES.block_size)
 print("Plaintext:", plaintext.decode())
-```
+````
 
 Running the script produces:
 
@@ -92,8 +183,16 @@ Raw decrypted: b'I want to believe\x0f\x0f\x0f\x0f\x0f\x0f\x0f\x0f\x0f\x0f\x0f\x
 Plaintext: I want to believe
 ```
 
-The repeated `\x0f` bytes are the PKCS#7 padding. After removing them, the secret is **`I want to believe`**.
+The repeated **\x0f** bytes are the PKCS#7 padding. After removing them, the secret is **I want to believe**.
 
-### Takeaway
+Entering it into the app and I get this success message
 
-The challenge demonstrates why secrets should not rely on client-side protection alone. The key, ciphertext, and decryption logic are all stored inside the APK, so static analysis is enough to recover the plaintext without modifying or instrumenting the running app.
+<figure>
+  <Image
+    src="/images/writing/uncrackable-one/success.png"
+    alt="Decompiled verification method containing the AES key and ciphertext"
+    width={412}
+    height={712}
+    loading="eager"
+  />
+</figure>
