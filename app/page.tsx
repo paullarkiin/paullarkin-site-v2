@@ -28,17 +28,9 @@ export default function Home() {
             <OperaIcon className="ml-0.5 mr-1 inline-block size-3.5 align-[-0.125em] transition-colors group-hover:text-[#FF1B2D]" />
             {siteConfig.nowAt}
           </a>{" "}
-          working on{" "}
-          <a
-            href={siteConfig.productUrl}
-            target="_blank"
-            className="group whitespace-nowrap font-semibold text-text underline decoration-border underline-offset-4 transition-colors hover:decoration-text"
-          >
-            <PlaneIcon className="mr-1 inline-block size-4 align-middle transition-colors group-hover:text-[#07955F]" />
-            {siteConfig.product}
-          </a>
+          {siteConfig.product}{" "}
           {
-            " — crafting interfaces and building design tooling. I enjoy making useful things and care a lot about making them feel simple and considered."
+            "I work across design and code to make complex products easier to use and easier to build."
           }
         </p>
         <p className="text-text">

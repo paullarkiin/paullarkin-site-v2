@@ -31,7 +31,7 @@ export const curatedWorkList: CuratedWorkListItem[] = [
     date: "2025",
   },
   {
-    title: "Other Projects",
+    title: "Independent Work",
     description: "Client & Personal",
     icon: "grid",
     href: "/work",
