@@ -47,7 +47,7 @@
     ),
     linear-gradient(135deg, #fef5f8, #f8f9fe, #f5f9ff);
   background-size: 220% 220%;
-  filter: blur(clamp(1.5rem, 5vw, 2.5rem)) saturate(1.1);
+  filter: blur(clamp(0.75rem, 3vw, 1.25rem)) saturate(1.1);
   transform: scale(1.18);
   animation: gradientDrift 12s ease-in-out infinite;
 }
@@ -85,7 +85,7 @@
   aspect-ratio: 1;
   border-radius: 999px;
   opacity: 0.65;
-  filter: blur(clamp(1rem, 4vw, 3rem));
+  filter: blur(clamp(0.75rem, 3vw, 1.25rem));
   will-change: transform;
 }
 

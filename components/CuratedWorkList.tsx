@@ -23,7 +23,7 @@ export function CuratedWorkList({
           <Link
             key={item.title}
             href={item.href}
-            className="group block rounded-xl px-0 py-4 transition-all duration-200 opacity-100 group-hover/list:opacity-40 hover:opacity-100! hover:bg-surface-higher/70 sm:-mx-3 sm:px-3 sm:py-5"
+            className="group block rounded-xl px-0 py-4 transition-[opacity,background-color] duration-150 ease-out motion-reduce:transition-none opacity-100 group-hover/list:opacity-40 hover:opacity-100! hover:bg-surface-higher/70 sm:-mx-3 sm:px-3 sm:py-5"
           >
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] sm:gap-x-6">
               <div className="flex w-full items-start gap-4 sm:items-center">

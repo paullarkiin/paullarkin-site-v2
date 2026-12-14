@@ -10,7 +10,7 @@ export function WritingArchive({ posts }: { posts: PostMeta[] }) {
           <Link
             key={post.slug}
             href={`/writing/${post.slug}`}
-            className="group rounded-xl py-5 transition-all duration-200 group-hover/list:opacity-40 hover:bg-surface-higher/60 hover:opacity-100! sm:-mx-4 sm:px-4"
+            className="group rounded-xl py-5 transition-[opacity,background-color] duration-150 ease-out motion-reduce:transition-none group-hover/list:opacity-40 hover:bg-surface-higher/60 hover:opacity-100! sm:-mx-4 sm:px-4"
           >
             <div className="flex items-baseline justify-between gap-6">
               <h2 className="text-base font-semibold leading-snug">

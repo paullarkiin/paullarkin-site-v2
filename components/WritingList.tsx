@@ -25,7 +25,7 @@ export function WritingList({
           <Link
             href={`/writing/${note.slug}`}
             key={note.slug}
-            className="group rounded-xl px-0 py-4 transition-all duration-200 opacity-100 group-hover/list:opacity-40 hover:opacity-100! hover:bg-surface-higher/70 sm:-mx-3 sm:px-3"
+            className="group rounded-xl px-0 py-4 transition-[opacity,background-color] duration-150 ease-out motion-reduce:transition-none opacity-100 group-hover/list:opacity-40 hover:opacity-100! hover:bg-surface-higher/70 sm:-mx-3 sm:px-3"
           >
             <div className="flex w-full flex-nowrap items-center justify-between gap-3">
               <div className="flex min-w-0 items-center gap-3">

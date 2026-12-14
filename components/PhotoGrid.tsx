@@ -24,7 +24,7 @@ export function PhotoGrid() {
             alt={alt}
             fill
             priority
-            className={`object-cover transition-opacity duration-1000 ${loaded[i] ? "opacity-100" : "opacity-0"}`}
+            className={`object-cover transition-opacity duration-300 ease-out motion-reduce:transition-none ${loaded[i] ? "opacity-100" : "opacity-0"}`}
             sizes="(max-width: 768px) 33vw, 256px"
             onLoad={() =>
               setLoaded((prev) => prev.map((v, j) => (j === i ? true : v)))

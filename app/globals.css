@@ -46,7 +46,8 @@
 
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 1s;
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 .gallery-meta {
@@ -58,8 +59,8 @@
     opacity: 0;
     transform: translateY(0.5rem);
     transition:
-      opacity 300ms,
-      transform 300ms;
+      opacity 200ms ease-out,
+      transform 200ms ease-out;
   }
 
   .group:hover .gallery-meta,
@@ -72,7 +73,7 @@
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root),
   ::view-transition-new(root) {
-    animation-duration: 150ms;
+    animation: none;
   }
 
   .gallery-meta {
