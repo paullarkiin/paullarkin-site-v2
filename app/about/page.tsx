@@ -1,7 +1,16 @@
+import type { Metadata } from "next";
 import { SectionHead } from "@/components/SectionHead";
 import { PhotoGrid } from "@/components/PhotoGrid";
 import { PageShell } from "@/components/PageShell";
 import { Header } from "@/components/Header";
+import { InfoCard } from "@/components/InfoCard";
+import { siteConfig } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "About | Paul Larkin",
+  description:
+    "I'm Paul, Irish, living in Sweden. I'm a designer and developer inspired by purposeful design, with a great love for simplicity.",
+};
 
 export default function About() {
   return (
@@ -45,12 +54,60 @@ export default function About() {
       </section>
 
       <section className="w-full">
-        <SectionHead label="Colophon" />
+        <SectionHead label="Extra Bits" />
 
-        <p className="text-base leading-normal pt-3.5">
-          This site is built with Next.js, Tailwind CSS, and MDX. The typeface
-          used is Manrope, a modern sans-serif font.
-        </p>
+        <div className="pt-3.5">
+          <InfoCard
+            groups={[
+              {
+                heading: "Featured",
+                items: [
+                  {
+                    label: "Site",
+                    links: [
+                      {
+                        title: "Dead Simple Sites",
+                        href: "https://deadsimplesites.com",
+                      },
+                      { title: "Goatfolios", href: "https://goatfolios.com" },
+                    ],
+                  },
+                  { label: "Work", title: "Adobe Live" },
+                ],
+              },
+              {
+                heading: "Socials",
+                items: [
+                    {
+                    label: "Email",
+                    title: siteConfig.email,
+                    href: `mailto:${siteConfig.email}`,
+                  },
+                  {
+                    label: "GitHub",
+                    title: "paullarkiin",
+                    href: siteConfig.github,
+                  },
+                  {
+                    label: "Cosmos",
+                    title: "paullarkin",
+                    href: "https://www.cosmos.so/paullarkin/collections",
+                  },
+                ],
+              },
+              {
+                heading: "Colophon",
+                items: [
+                  {
+                    label: "Built",
+                    title: "Using Next.js, Tailwind CSS, and MDX",
+                  },
+                  { label: "Type", title: "Manrope" },
+                ],
+              },
+            ]}
+          />
+        </div>
       </section>
     </PageShell>
   );

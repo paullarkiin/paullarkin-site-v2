@@ -1,7 +1,14 @@
+import type { Metadata } from "next";
 import { getAllPosts } from "@/lib/posts";
 import { WritingArchive } from "@/components/WritingArchive";
 import { PageShell } from "@/components/PageShell";
 import { Header } from "@/components/Header";
+
+export const metadata: Metadata = {
+  title: "Writing | Paul Larkin",
+  description:
+    "A collection of thoughts on design engineering, security, and the things I've learnt and built along the way.",
+};
 
 export default function Writing() {
   const posts = getAllPosts();

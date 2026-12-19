@@ -19,8 +19,6 @@ export function LiveClock() {
   }, []);
 
   return (
-    <span>
-      {time}
-    </span>
+    <span className="tabular-nums">{time}</span>
   );
 }

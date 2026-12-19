@@ -23,6 +23,7 @@ export default function Home() {
           <a
             href={siteConfig.nowAtUrl}
             target="_blank"
+            rel="noopener noreferrer"
             className="group whitespace-nowrap font-semibold text-text underline decoration-border underline-offset-4 transition-colors hover:decoration-text"
           >
             <OperaIcon className="ml-0.5 mr-1 inline-block size-3.5 align-[-0.125em] transition-colors group-hover:text-[#FF1B2D]" />

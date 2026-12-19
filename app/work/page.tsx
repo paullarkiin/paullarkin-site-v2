@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { WorkGallery } from "@/components/WorkGallery";
 import { BackLink } from "@/components/BackLink";
 import { Header } from "@/components/Header";
@@ -5,6 +6,11 @@ import { PageShell } from "@/components/PageShell";
 import { projectGalleries } from "@/lib/projectGalleries";
 
 const project = projectGalleries.other;
+
+export const metadata: Metadata = {
+  title: `${project.title} | Paul Larkin`,
+  description: project.description,
+};
 
 export default function Work() {
   return (
