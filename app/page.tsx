@@ -4,7 +4,7 @@ import { WritingList } from "@/components/WritingList";
 import { EmailIcon } from "@/components/icons/EmailIcon";
 import { GithubIcon } from "@/components/icons/GithubIcon";
 import { OperaIcon } from "@/components/icons/OperaIcon";
-import { PlaneIcon } from "@/components/icons/PlaneIcon";
+
 import { siteConfig } from "@/lib/site";
 import { projects } from "@/lib/projects";
 import { curatedWorkList } from "@/lib/curatedWorkList";
@@ -15,9 +15,9 @@ import { getAllPosts } from "@/lib/posts";
 
 export default function Home() {
   return (
-    <PageShell className="py-30 sm:items-start">
+    <PageShell className="py-30 sm:items-start ">
       <Header title={siteConfig.name} subtitle={siteConfig.role} />
-      <section className="mb-24">
+      <section className="font-medium mb-24">
         <p className="mb-4 text-text">
           Currently at{" "}
           <a
@@ -33,7 +33,7 @@ export default function Home() {
             "I work across design and code to make complex products easier to use and easier to build."
           }
         </p>
-        <p className="text-text">
+        <p className="text-text ">
           Read more{" "}
           <Link
             href="/about"

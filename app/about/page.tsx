@@ -9,7 +9,7 @@ export default function About() {
       <section className="mb-24 w-full">
         <Header title="About" />
 
-        <div className="space-y-6 text-base leading-relaxed">
+        <div className="space-y-6 font-medium text-base leading-relaxed">
           <p>
             I&apos;m Paul, Irish, living in Sweden. I&apos;m a designer and
             developer inspired by purposeful design, with a great love for
