@@ -62,8 +62,10 @@ function GalleryItemLink({
 
 export function WorkGallery({
   items,
+  preloadFirst = true,
 }: {
   items: (GalleryItem | ComponentGalleryItem)[];
+  preloadFirst?: boolean;
 }) {
   return (
     <section
@@ -113,7 +115,7 @@ export function WorkGallery({
                   width={item.width}
                   height={item.height}
                   alt={item.alt}
-                  preload={index === 0}
+                  preload={preloadFirst && index === 0}
                   sizes="(max-width: 639px) calc(100vw - 48px), (max-width: 767px) calc(100vw - 128px), 640px"
                   className="block h-auto w-full"
                 />

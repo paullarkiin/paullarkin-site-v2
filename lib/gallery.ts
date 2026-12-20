@@ -290,33 +290,6 @@ export const GalleryItems: (GalleryItem | ComponentGalleryItem)[] = [
     about: "Design",
   },
   {
-    src: "/images/work/book-summaries-work.png",
-    width: 2400,
-    height: 1920,
-    alt: "Saved Books interface showing six book covers in a three-column grid",
-    caption: "Application for AI-Generated Book Summaries",
-    about: "Development",
-    project: "other",
-    tech: "NextJS",
-    link: {
-      label: "View Project",
-      href: "/work/book-summaries",
-    },
-  },
-  {
-    src: "/images/work/lakrits-ui.png",
-    width: 2400,
-    height: 1920,
-    alt: "Lakrits UI wordmark surrounded by wireframe component illustrations",
-    caption: "Lakrits UI Component Library",
-    project: "other",
-    about: "Development",
-    link: {
-      label: "View Project",
-      href: "/work/lakrits-ui",
-    },
-  },
-  {
     src: "/images/work/tiggerfree.png",
     width: 2400,
     height: 1920,
