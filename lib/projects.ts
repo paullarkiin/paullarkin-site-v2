@@ -11,10 +11,10 @@ export type ProjectItem = {
 
 export const projects: ProjectItem[] = [
   {
-    title: "ElevateNI",
-    description: "Co-founded a student-led conference",
-    icon: "elevate",
-    href: "https://www.instagram.com/ElevateNI",
+    title: "UI Kitchen",
+    description: "UI Experiments built in code",
+    icon: "layers",
+    href: "https://uikitchen.paullarkin.info/",
   },
   {
     title: "Lakrits UI",
@@ -23,10 +23,9 @@ export const projects: ProjectItem[] = [
     href: "https://lakrits.paullarkin.info/",
   },
   {
-    title: "UI Kitchen",
-    description: "UI Experiments built in code",
-    icon: "layers",
-    href: "",
-    comingSoon: true,
+    title: "ElevateNI",
+    description: "Co-founded a student-led conference",
+    icon: "elevate",
+    href: "https://www.instagram.com/ElevateNI",
   },
 ];
