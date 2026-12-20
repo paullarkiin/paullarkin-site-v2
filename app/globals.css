@@ -50,12 +50,18 @@
   animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
+/* Small and touch screens link from the caption; larger hover screens label the image. */
 .gallery-meta {
-  opacity: 1;
+  display: none;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 640px) and (hover: hover) and (pointer: fine) {
+  .gallery-caption-link {
+    display: none;
+  }
+
   .gallery-meta {
+    display: flex;
     opacity: 0;
     transform: translateY(0.5rem);
     transition:

@@ -62,8 +62,10 @@ function GalleryItemLink({
 
 export function WorkGallery({
   items,
+  preloadFirst = true,
 }: {
   items: (GalleryItem | ComponentGalleryItem)[];
+  preloadFirst?: boolean;
 }) {
   return (
     <section
@@ -73,21 +75,33 @@ export function WorkGallery({
       {items.map((item, index) => {
         const about = item.about?.trim();
         const tech = item.tech?.trim();
+        const internalLink = item.link?.external ? undefined : item.link;
 
         return (
           <figure key={index} className="w-full min-w-0">
             <div className="group relative w-full overflow-hidden rounded-[14px] bg-surface-higher outline-1 outline-border-strong sm:rounded-2xl">
-              {(about || tech) && (
-                <div className="gallery-meta pointer-events-none absolute bottom-4 left-4 z-10 flex flex-wrap gap-2">
-                  {about && (
-                    <div className="rounded-lg bg-surface px-3 py-2 text-sm text-text">
-                      {about}
-                    </div>
-                  )}
+              {(about || tech || internalLink) && (
+                <div className="gallery-meta pointer-events-none absolute inset-x-4 bottom-4 z-10 items-end justify-between gap-2">
+                  <div className="flex flex-wrap gap-2">
+                    {about && (
+                      <div className="rounded-lg bg-surface px-3 py-2 text-sm text-text">
+                        {about}
+                      </div>
+                    )}
 
-                  {tech && (
-                    <div className="rounded-lg bg-surface px-3 py-2 text-sm text-text">
-                      {tech}
+                    {tech && (
+                      <div className="rounded-lg bg-surface px-3 py-2 text-sm text-text">
+                        {tech}
+                      </div>
+                    )}
+                  </div>
+
+                  {internalLink && (
+                    <div
+                      aria-hidden="true"
+                      className="shrink-0 rounded-lg bg-surface px-3 py-2 text-sm text-text"
+                    >
+                      {internalLink.label}
                     </div>
                   )}
                 </div>
@@ -101,7 +115,7 @@ export function WorkGallery({
                   width={item.width}
                   height={item.height}
                   alt={item.alt}
-                  preload={index === 0}
+                  preload={preloadFirst && index === 0}
                   sizes="(max-width: 639px) calc(100vw - 48px), (max-width: 767px) calc(100vw - 128px), 640px"
                   className="block h-auto w-full"
                 />
@@ -115,10 +129,12 @@ export function WorkGallery({
             <figcaption className="mt-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-xs leading-4.5 text-text-muted">
               <span>{item.caption}</span>
               {item.link && (
-                <>
+                <span
+                  className={`contents ${internalLink ? "gallery-caption-link" : ""}`}
+                >
                   <span aria-hidden="true">·</span>
                   <CaptionLink link={item.link} />
-                </>
+                </span>
               )}
             </figcaption>
           </figure>
