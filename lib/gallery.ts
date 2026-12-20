@@ -1,5 +1,4 @@
 import type { ComponentType } from "react";
-import { AnimatedGradient } from "@/components/gallery";
 
 export type ProjectGalleryId =
   | "minipay"
@@ -316,14 +315,6 @@ export const GalleryItems: (GalleryItem | ComponentGalleryItem)[] = [
       label: "View Project",
       href: "/work/lakrits-ui",
     },
-  },
-  {
-    id: "animated-gradient",
-    component: AnimatedGradient,
-    caption: "Animated Gradient Image Loading Concept",
-    project: "other",
-    about: "Development",
-    tech: "CSS",
   },
   {
     src: "/images/work/tiggerfree.png",
